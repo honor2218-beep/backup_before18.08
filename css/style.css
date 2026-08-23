@@ -14360,4 +14360,31 @@ body.contacts-page .inner-content > .info-block {
         );
 
 }
+.phone-link {
+    color: inherit;
+    text-decoration: none;
+}
 
+.phone-link:hover {
+    text-decoration: underline;
+}
+
+/* =====================================================
+   FIX HERO TRANSITION
+   DRUGS + REHABILITATION ПОДЛОЖКА ПЕРЕХОД ХЕРО
+===================================================== */
+
+body:has(.drug-causes) .inner-hero::before,
+body:has(.drug-causes) .inner-hero::after,
+body:has(.drug-causes) .inner-hero > div::before,
+body:has(.drug-causes) .inner-hero > div::after,
+
+body.rehabilitation-page .inner-hero::before,
+body.rehabilitation-page .inner-hero::after,
+body.rehabilitation-page .inner-hero > div::before,
+body.rehabilitation-page .inner-hero > div::after {
+
+    display:none !important;
+    content:none !important;
+
+}

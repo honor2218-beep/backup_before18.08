@@ -4072,7 +4072,7 @@ body.codependency-page .inner-content .info-split > .info-split-image {
 
         width:100%;
 
-        height:330px;
+        height:390px;
 
     }
 
@@ -4215,7 +4215,7 @@ body.codependency-page .inner-content .info-split > .info-split-image {
 
     body.specialists-page .specialist-photo {
 
-        height:280px;
+        height:315px;
 
     }
 
@@ -7943,31 +7943,38 @@ body.contacts-page .inner-content > * {
     }
 
 }
-
 /* =====================================================
-   TABLET HEADER — EXTRA BOTTOM SPACE
-   769px — 1024px фикс херо и текста
+   REHABILITATION — INFO SPLIT MOBILE OVERFLOW FIX
+   max-width:400px
 ===================================================== */
 
-@media (min-width:769px) and (max-width:1024px) {
+@media(max-width:400px){
 
-    .header .container {
+    body.rehabilitation-page .info-split,
+    body.rehabilitation-page .info-split > * {
 
-        min-height:190px;
+        min-width:0;
+        max-width:100%;
+        overflow:hidden;
 
     }
 
-}
-/* =====================================================
-   INDEX — TEAM CARDS
-   430px — 600px
-===================================================== */
 
-@media (min-width:430px) and (max-width:600px) {
+    body.rehabilitation-page .info-text {
 
-    .team-cards .rehab-card img {
+        width:100%;
+        max-width:100%;
+        padding-left:20px;
+        padding-right:20px;
+    }
 
-        object-position:center 10%;
+
+    body.rehabilitation-page .info-text h2,
+    body.rehabilitation-page .info-text p {
+
+        max-width:100%;
+        overflow-wrap:break-word;
+        word-break:normal;
 
     }
 

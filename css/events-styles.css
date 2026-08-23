@@ -1,0 +1,519 @@
+/* =========================================================
+   EVENTS MODULE STYLES
+   Изолированные стили для функционала EVENTS
+   ========================================================= */
+
+/* =========================================================
+   EVENTS CARDS GRID (events.html)
+   Гибкая адаптивная сетка для карточек мероприятий
+   ========================================================= */
+
+.events-api-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+    width: 100%;
+}
+
+.events-api-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(247,241,222,.90));
+    border: 1px solid rgba(201,170,90,.28);
+    box-shadow: 0 15px 34px rgba(43,50,39,.09);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.events-api-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 42px rgba(43,50,39,.14);
+}
+
+.events-api-card-image {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.events-api-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 28px 28px 30px;
+}
+
+.events-api-card-date {
+    margin-bottom: 12px;
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #8a7650;
+}
+
+.events-api-card-title {
+    margin: 0 0 15px;
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #34422f;
+}
+
+.events-api-card-excerpt {
+    margin: 0 0 25px;
+    font-family: "Manrope", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    font-weight: 600;
+    color: #394238;
+}
+
+.events-api-card-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 28px;
+    border: 1px solid rgba(180, 145, 67, .65);
+    border-radius: 30px;
+    background: linear-gradient(135deg, #526246, #35432f);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(38, 48, 34, .18), inset 0 1px 0 rgba(255,255,255,.12);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    margin-top: auto;
+}
+
+.events-api-card-link:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #687b51, #465a3c);
+    box-shadow: 0 15px 32px rgba(48,55,43,.22);
+}
+
+/* =========================================================
+   EVENTS SINGLE PAGE (events-single.html)
+   Страница отдельного мероприятия
+   ========================================================= */
+
+.events-api-single {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 35px;
+}
+
+.events-api-single-header {
+    margin-bottom: 30px;
+}
+
+.events-api-single-date {
+    margin-bottom: 12px;
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #8a7650;
+}
+
+.events-api-single-title {
+    margin: 0 0 18px;
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #34422f;
+}
+
+.events-api-single-main-image {
+    display: block;
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 28px;
+    border: 1px solid rgba(201,170,90,.20);
+    box-shadow: 0 20px 45px rgba(40,45,38,.16);
+    margin-bottom: 30px;
+}
+
+.events-api-single-content {
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #2f352b;
+    margin-bottom: 40px;
+}
+
+.events-api-single-content p {
+    margin: 0 0 20px;
+}
+
+.events-api-single-content h2,
+.events-api-single-content h3 {
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+    color: #34422f;
+    margin: 30px 0 15px;
+}
+
+.events-api-single-content h2 {
+    font-size: 32px;
+}
+
+.events-api-single-content h3 {
+    font-size: 26px;
+}
+
+/* =========================================================
+   EVENTS DETAILS
+   Детали мероприятия (дата, время, место)
+   ========================================================= */
+
+.events-api-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(247,241,222,.90));
+    border: 1px solid rgba(201,170,90,.28);
+    border-radius: 16px;
+}
+
+.events-api-detail-item {
+    flex: 1;
+    min-width: 200px;
+}
+
+.events-api-detail-label {
+    font-family: "Manrope", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #8a7650;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.events-api-detail-value {
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #34422f;
+}
+
+/* =========================================================
+   EVENTS GALLERY
+   Адаптивная галерея изображений
+   ========================================================= */
+
+.events-api-gallery {
+    margin: 40px 0;
+}
+
+.events-api-gallery-title {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #34422f;
+    margin: 0 0 25px;
+}
+
+.events-api-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.events-api-gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+}
+
+.events-api-gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .4s ease;
+}
+
+.events-api-gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* =========================================================
+   EVENTS NAVIGATION
+   Навигация между мероприятиями
+   ========================================================= */
+
+.events-api-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(201,170,90,.25);
+}
+
+.events-api-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border: 1px solid rgba(180, 145, 67, .65);
+    border-radius: 30px;
+    background: linear-gradient(135deg, #526246, #35432f);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(38, 48, 34, .18), inset 0 1px 0 rgba(255,255,255,.12);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.events-api-nav-link:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #687b51, #465a3c);
+    box-shadow: 0 12px 28px rgba(38, 48, 34, .25);
+}
+
+.events-api-nav-link.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.events-api-nav-prev {
+    margin-right: auto;
+}
+
+.events-api-nav-next {
+    margin-left: auto;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   Использование существующих breakpoint проекта
+   ========================================================= */
+
+/* Tablet: 769px — 1100px */
+@media (min-width: 769px) and (max-width: 1100px) {
+    .events-api-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    
+    .events-api-card-image {
+        height: 220px;
+    }
+    
+    .events-api-card-content {
+        padding: 24px 24px 26px;
+    }
+    
+    .events-api-single {
+        width: 94%;
+        padding: 30px 30px;
+    }
+    
+    .events-api-single-title {
+        font-size: 38px;
+    }
+    
+    .events-api-single-main-image {
+        height: 350px;
+    }
+    
+    .events-api-gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+    }
+    
+    .events-api-details {
+        flex-direction: column;
+    }
+}
+
+/* Mobile: max-width: 768px */
+@media (max-width: 768px) {
+    .events-api-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+    }
+    
+    .events-api-card-image {
+        height: 280px;
+    }
+    
+    .events-api-card-content {
+        padding: 24px 22px 26px;
+    }
+    
+    .events-api-card-title {
+        font-size: 22px;
+    }
+    
+    .events-api-single {
+        width: 94%;
+        padding: 25px 25px;
+    }
+    
+    .events-api-single-title {
+        font-size: 34px;
+    }
+    
+    .events-api-single-main-image {
+        height: 300px;
+    }
+    
+    .events-api-single-content {
+        font-size: 16px;
+    }
+    
+    .events-api-gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+    
+    .events-api-navigation {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .events-api-nav-prev,
+    .events-api-nav-next {
+        width: 100%;
+        justify-content: center;
+        margin: 0;
+    }
+    
+    .events-api-details {
+        flex-direction: column;
+    }
+}
+
+/* Small Mobile: max-width: 480px */
+@media (max-width: 480px) {
+    .events-api-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .events-api-card-image {
+        height: 260px;
+    }
+    
+    .events-api-card-content {
+        padding: 20px 20px 22px;
+    }
+    
+    .events-api-card-title {
+        font-size: 20px;
+    }
+    
+    .events-api-card-excerpt {
+        font-size: 14px;
+    }
+    
+    .events-api-single {
+        width: 96%;
+        padding: 20px 20px;
+    }
+    
+    .events-api-single-title {
+        font-size: 30px;
+    }
+    
+    .events-api-single-main-image {
+        height: 280px;
+    }
+    
+    .events-api-single-content {
+        font-size: 15px;
+    }
+    
+    .events-api-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .events-api-gallery-item {
+        aspect-ratio: 16/9;
+    }
+    
+    .events-api-nav-link {
+        font-size: 13px;
+        padding: 10px 20px;
+    }
+    
+    .events-api-details {
+        padding: 15px;
+    }
+}
+
+/* =========================================================
+   LOADING STATE
+   Индикатор загрузки
+   ========================================================= */
+
+.events-api-loading {
+    text-align: center;
+    padding: 40px 20px;
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    color: #62685d;
+}
+
+.events-api-loading::after {
+    content: "...";
+    animation: events-api-loading-dots 1.5s infinite;
+}
+
+@keyframes events-api-loading-dots {
+    0%, 20% {
+        content: ".";
+    }
+    40% {
+        content: "..";
+    }
+    60%, 100% {
+        content: "...";
+    }
+}
+
+/* =========================================================
+   ERROR STATE
+   Сообщение об ошибке
+   ========================================================= */
+
+.events-api-error {
+    text-align: center;
+    padding: 40px 20px;
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    color: #8b3a3a;
+    background: rgba(255,235,235,.90);
+    border: 1px solid rgba(200,100,100,.30);
+    border-radius: 16px;
+    margin: 20px 0;
+}
+
+/* =========================================================
+   HIDDEN STATE
+   Скрытие элементов
+   ========================================================= */
+
+.events-api-hidden {
+    display: none !important;
+}

@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/footer.css">
 <link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/news-styles.css">
 
 
 </head>
@@ -72,7 +73,6 @@
 </button>
 
 
-
 <div class="header-contacts">
 
 <span>
@@ -80,7 +80,7 @@
 </span>
 
 <span class="divider">
-|
+||
 </span>
 
 <span>
@@ -287,7 +287,7 @@
 <div>
 
 <h1>
-Новости центра «Анастасис»
+Новости центра
 </h1>
 
 
@@ -317,9 +317,7 @@ alt="Жизнь центра «Анастасис»">
 
 
 
-
 <div class="info-block life-news">
-
 
 <h2>
 Новости центра
@@ -332,20 +330,17 @@ alt="Жизнь центра «Анастасис»">
 </p>
 
 
-
-<div class="news-cards">
+<!-- Fallback: Статические карточки (показываются если API недоступен) -->
+<div class="news-cards news-api-hidden" id="fallback-news-cards">
 
 
 
 <article class="news-card">
 
-
 <img src="../images/news-1.jpg"
 alt="Новости центра Анастасис">
 
-
 <div class="news-card-content">
-
 
 <span class="news-date">
 05 августа 2026
@@ -374,16 +369,12 @@ alt="Новости центра Анастасис">
 
 
 
-
 <article class="news-card">
-
 
 <img src="../images/news-2.jpg"
 alt="Жизнь центра Анастасис">
 
-
 <div class="news-card-content">
-
 
 <span class="news-date">
 01 августа 2026
@@ -413,16 +404,12 @@ alt="Жизнь центра Анастасис">
 
 
 
-
 <article class="news-card">
-
 
 <img src="../images/news-3.jpg"
 alt="События в центре Анастасис">
 
-
 <div class="news-card-content">
-
 
 <span class="news-date">
 25 июля 2026
@@ -452,11 +439,24 @@ alt="События в центре Анастасис">
 
 </div>
 
+<!-- Динамический контент (загружается из WordPress API) -->
+<div class="news-slider">
+
+<button class="news-arrow news-arrow-prev">
+<i class="fa-solid fa-chevron-left"></i>
+</button>
+
+
+<div id="dynamic-news-container" class="news-api-hidden news-api-grid"></div>
+
+
+<button class="news-arrow news-arrow-next">
+<i class="fa-solid fa-chevron-right"></i>
+</button>
 
 </div>
 
 </section>
-
 
 <!-- FOOTER -->
 
@@ -544,6 +544,37 @@ alt="События в центре Анастасис">
 </footer>
 
 <script src="../js/script.js"></script>
+<script src="../js/news-api.js"></script>
+
+<script>
+// Load news from WordPress API with fallback
+document.addEventListener('DOMContentLoaded', function() {
+    const dynamicContainer = document.getElementById('dynamic-news-container');
+    const fallbackContainer = document.getElementById('fallback-news-cards');
+    
+    newsRenderer.renderLoading(dynamicContainer);
+    
+    newsAPI.fetchLatestNews()
+        .then(news => {
+            if (news && news.length > 0) {
+                // Hide fallback and show dynamic content
+                fallbackContainer.classList.add('news-api-hidden');
+                dynamicContainer.classList.remove('news-api-hidden');
+                newsRenderer.renderNewsCards(news, dynamicContainer);
+            } else {
+                // No news available, show fallback
+                dynamicContainer.classList.add('news-api-hidden');
+                fallbackContainer.classList.remove('news-api-hidden');
+            }
+        })
+        .catch(error => {
+            console.error('Failed to load news from API, using fallback:', error);
+            // Show fallback on error
+            dynamicContainer.classList.add('news-api-hidden');
+            fallbackContainer.classList.remove('news-api-hidden');
+        });
+});
+</script>
 
 
 </body>

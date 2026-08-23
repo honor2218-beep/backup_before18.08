@@ -1,0 +1,611 @@
+/* =========================================================
+   NEWS MODULE STYLES
+   Изолированные стили для функционала NEWS
+   ========================================================= */
+
+/* =========================================================
+   NEWS CARDS GRID (news.html)
+   Гибкая адаптивная сетка для карточек новостей
+   ========================================================= */
+
+.news-api-grid {
+
+    display: flex;
+
+    gap: 22px;
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    scroll-behavior: smooth;
+
+    padding-bottom: 15px;
+
+    scrollbar-width: none;
+-ms-overflow-style: none;
+scroll-snap-type: x mandatory;
+
+}
+.news-api-grid::-webkit-scrollbar {
+    display: none;
+}
+
+
+.news-api-card {
+    flex: 0 0 320px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(247,241,222,.90));
+    border: 1px solid rgba(201,170,90,.28);
+    box-shadow: 0 15px 34px rgba(43,50,39,.09);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.news-api-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 42px rgba(43,50,39,.14);
+}
+
+.news-api-card-image {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.news-api-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 28px 28px 30px;
+}
+
+.news-api-card-date {
+    margin-bottom: 12px;
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #8a7650;
+}
+
+.news-api-card-title {
+    margin: 0 0 15px;
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #34422f;
+}
+
+.news-api-card-excerpt {
+    margin: 0 0 25px;
+    font-family: "Manrope", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    font-weight: 600;
+    color: #394238;
+}
+
+.news-api-card-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 28px;
+    border: 1px solid rgba(180, 145, 67, .65);
+    border-radius: 30px;
+    background: linear-gradient(135deg, #526246, #35432f);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(38, 48, 34, .18), inset 0 1px 0 rgba(255,255,255,.12);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    margin-top: auto;
+}
+
+.news-api-card-link:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #687b51, #465a3c);
+    box-shadow: 0 15px 32px rgba(48,55,43,.22);
+}
+
+/* =========================================================
+   NEWS SINGLE PAGE (news-single.html)
+   Страница отдельной новости
+   ========================================================= */
+
+.news-api-single {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 35px;
+}
+
+.news-api-single-header {
+    margin-bottom: 30px;
+}
+
+.news-api-single-date {
+    margin-bottom: 12px;
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #8a7650;
+}
+
+.news-api-single-title {
+    margin: 0 0 18px;
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #34422f;
+}
+
+.news-api-single-main-image {
+    display: block;
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 28px;
+    border: 1px solid rgba(201,170,90,.20);
+    box-shadow: 0 20px 45px rgba(40,45,38,.16);
+    margin-bottom: 30px;
+}
+
+.news-api-single-content {
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #2f352b;
+    margin-bottom: 40px;
+}
+
+.news-api-single-content p {
+    margin: 0 0 20px;
+}
+
+.news-api-single-content h2,
+.news-api-single-content h3 {
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+    color: #34422f;
+    margin: 30px 0 15px;
+}
+
+.news-api-single-content h2 {
+    font-size: 32px;
+}
+
+.news-api-single-content h3 {
+    font-size: 26px;
+}
+
+/* =========================================================
+   NEWS GALLERY
+   Адаптивная галерея изображений
+   ========================================================= */
+
+.news-api-gallery {
+    margin: 40px 0;
+}
+
+.news-api-gallery-title {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #34422f;
+    margin: 0 0 25px;
+}
+
+.news-api-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.news-api-gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+}
+
+.news-api-gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .4s ease;
+}
+
+.news-api-gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* =========================================================
+   NEWS NAVIGATION
+   Навигация между новостями
+   ========================================================= */
+
+.news-api-navigation {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(201,170,90,.25);
+}
+
+.news-api-nav-prev {
+    justify-self: start;
+}
+
+.news-api-nav-all {
+    justify-self: center;
+}
+
+.news-api-nav-next {
+    justify-self: end;
+}
+
+.news-api-nav-link {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 12px 28px;
+
+    border-radius: 30px;
+
+    border: 1px solid rgba(201,170,90,.75);
+
+    background:
+        linear-gradient(
+            135deg,
+            #657b52,
+            #3d4d35 55%,
+            #b49143
+        );
+
+    color: #fff;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    box-shadow:
+        0 8px 22px rgba(38,48,34,.18),
+        inset 0 1px 0 rgba(255,255,255,.18);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+
+.news-api-nav-link:hover {
+
+    transform: translateY(-2px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #7c9364,
+            #526246 55%,
+            #c9aa5a
+        );
+
+    box-shadow:
+        0 12px 28px rgba(38,48,34,.25);
+
+}
+
+.news-api-nav-link.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   Использование существующих breakpoint проекта
+   ========================================================= */
+
+/* Tablet: 769px — 1100px */
+@media (min-width: 769px) and (max-width: 1100px) {
+    .news-api-grid {
+        
+        gap: 20px;
+    }
+    
+    .news-api-card-image {
+        height: 220px;
+    }
+    
+    .news-api-card-content {
+        padding: 24px 24px 26px;
+    }
+    
+    .news-api-single {
+        width: 94%;
+        padding: 30px 30px;
+    }
+    
+    .news-api-single-title {
+        font-size: 38px;
+    }
+    
+    .news-api-single-main-image {
+        height: 350px;
+    }
+    
+    .news-api-gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+    }
+}
+
+/* Mobile: max-width: 768px */
+@media (max-width: 768px) {
+    .news-api-grid {
+        
+        gap: 18px;
+    }
+    
+    .news-api-card-image {
+        height: 280px;
+    }
+    
+    .news-api-card-content {
+        padding: 24px 22px 26px;
+    }
+    
+    .news-api-card-title {
+        font-size: 22px;
+    }
+    
+    .news-api-single {
+        width: 94%;
+        padding: 25px 25px;
+    }
+    
+    .news-api-single-title {
+        font-size: 34px;
+    }
+    
+    .news-api-single-main-image {
+        height: 300px;
+    }
+    
+    .news-api-single-content {
+        font-size: 16px;
+    }
+    
+    .news-api-gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+    
+
+}
+
+/* Small Mobile: max-width: 480px */
+@media (max-width: 480px) {
+    .news-api-grid {
+        
+        gap: 15px;
+    }
+    
+    .news-api-card-image {
+        height: 260px;
+    }
+    
+    .news-api-card-content {
+        padding: 20px 20px 22px;
+    }
+    
+    .news-api-card-title {
+        font-size: 20px;
+    }
+    
+    .news-api-card-excerpt {
+        font-size: 14px;
+    }
+    
+    .news-api-single {
+        width: 96%;
+        padding: 20px 20px;
+    }
+    
+    .news-api-single-title {
+        font-size: 30px;
+    }
+    
+    .news-api-single-main-image {
+        height: 280px;
+    }
+    
+    .news-api-single-content {
+        font-size: 15px;
+    }
+    
+    .news-api-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .news-api-gallery-item {
+        aspect-ratio: 16/9;
+    }
+    
+    .news-api-nav-link {
+        font-size: 13px;
+        padding: 10px 20px;
+    }
+}
+
+/* =========================================================
+   LOADING STATE
+   Индикатор загрузки
+   ========================================================= */
+
+.news-api-loading {
+    text-align: center;
+    padding: 40px 20px;
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    color: #62685d;
+}
+
+.news-api-loading::after {
+    content: "...";
+    animation: news-api-loading-dots 1.5s infinite;
+}
+
+@keyframes news-api-loading-dots {
+    0%, 20% {
+        content: ".";
+    }
+    40% {
+        content: "..";
+    }
+    60%, 100% {
+        content: "...";
+    }
+}
+
+/* =========================================================
+   ERROR STATE
+   Сообщение об ошибке
+   ========================================================= */
+
+.news-api-error {
+    text-align: center;
+    padding: 40px 20px;
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    color: #8b3a3a;
+    background: rgba(255,235,235,.90);
+    border: 1px solid rgba(200,100,100,.30);
+    border-radius: 16px;
+    margin: 20px 0;
+}
+
+/* =========================================================
+   HIDDEN STATE
+   Скрытие элементов
+   ========================================================= */
+
+.news-api-hidden {
+    display: none !important;
+}
+/* =========================================================
+СКРОЛЛ КАРТОЧЕК ВЛЕВО ВПРАВО
+   ========================================================= */
+@media (max-width: 768px) {
+
+    .news-api-card {
+        flex: 0 0 300px;
+    }
+
+}
+
+@media (max-width:768px){
+
+    .news-api-navigation {
+
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:18px;
+
+    }
+
+    .news-api-nav-link {
+
+        width:auto;
+        min-width:220px;
+
+    }
+
+}
+.news-slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+
+.news-arrow {
+
+    position: absolute;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(201,170,90,.55);
+
+    background:
+    linear-gradient(
+        135deg,
+        #657b52,
+        #3d4d35 55%,
+        #b49143
+    );
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+
+    z-index:5;
+
+    box-shadow:
+    0 8px 20px rgba(38,48,34,.25);
+
+    transition:.25s ease;
+}
+
+
+.news-arrow:hover {
+
+    transform:translateY(-50%) scale(1.08);
+
+}
+
+
+.news-arrow-prev {
+    left:-25px;
+}
+
+
+.news-arrow-next {
+    right:-25px;
+}
